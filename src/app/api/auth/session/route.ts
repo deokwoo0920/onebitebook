@@ -18,7 +18,7 @@ function errorResponse(message: string, status: number) {
 // 통신 메서드 구현!!
 // HTTP 메서드를 이용 : GET, POST, PUT, DELETE
 
-// GET 메서드 이용
+// GET 메서드 이용z
 export async function GET() {
     const cookieStore = await cookies();  // cookies() 함수는 쿠키 객체값을 반환 함수. 
     const sessionToken = cookieStore.get('session-token');

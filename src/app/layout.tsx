@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
+import ThemeProvider from "@/components/theme-provider";
 
 // 폰트 최적화 
 // next/font/google: 빌드 타임에 폰트 파일을 가져와 /public 저장
@@ -36,11 +37,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="kr" className={notoSansKr.variable} >
-      <body
-        className={`${notoSansKr.variable} antialiased`}
-      >
-        {children}
-      </body>
+        <body
+            className={`${notoSansKr.variable} antialiased`}
+        >
+            {/* ThemeProvider가 children을 감싸면, children으로 전달된
+            페이지들은 Server Component로 유지됨.*/}
+            <ThemeProvider>
+                {children}
+            </ThemeProvider>
+        </body>
     </html>
   );
 }

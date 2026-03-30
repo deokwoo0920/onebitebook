@@ -1,5 +1,6 @@
 import BookCover from "@/components/book-cover";
 import SearchBar from "@/components/search-bar";
+import ThemeToggleButton from "@/components/theme-toggle-button";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -103,9 +104,16 @@ export default async function Home() {
       <main className="max-w-4xl mx-auto px-4 py-8">
 		{/* 검색창 */}
 		{/* 검색창은 use client을 사용한 컴포넌트 - useState, useRouter */}
-		<Suspense>
-			<SearchBar />
-		</Suspense>
+		<div className="flex items-center gap-4 mb-8">
+			<div className="flex-1 mt-8">
+				<Suspense>
+					<SearchBar />
+				</Suspense>
+			</div>
+			<div>
+				<ThemeToggleButton />
+			</div>
+		</div>
 		
 
 		{/* 히어로 섹션 */}

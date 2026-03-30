@@ -1,4 +1,4 @@
-import BookDetailSkeleton, { ReviewListSkeleton } from "@/components/skeleton/book-detail-skeleton";
+import BookDetailSkeleton from "@/components/skeleton/book-detail-skeleton";
 
 // /book/[id]/ 접근 시 트리거 되는 loading.tsx
 export default function BookDetailLoading() {
