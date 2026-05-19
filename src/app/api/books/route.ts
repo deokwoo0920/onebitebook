@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server"
-import { title } from "process";
+
 
 // [API 엔드 포인트 설계]
 //  메서드      URL                    역할              응답코드
@@ -14,7 +14,7 @@ import { title } from "process";
 // 지금은 학습으로 Mock 데이터 저장소... 
 // 실제 서비스에서는 DB로 교체해서 사용. 
 // 값을 추가할 수 있게 MOCK_BOOKS라는 변수를 선언하는데 let으로 선언... 
-let MOCK_BOOKS = [
+const MOCK_BOOKS = [
     { id: 1, title: '한 입 크기로 잘라먹는 리액트', author: '이정환' },
     { id: 2, title: '한 입 크기로 잘라먹는 타입스크립트', author: '이정환' },
     { id: 3, title: '모던 자바스크립트 Deep Dive', author: '이웅모' },

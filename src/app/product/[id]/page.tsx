@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 // next.config.ts에 ppr: 'incremental' 설정 여부 확인 후 처리
-// export const experimental_ppr = true;
+export const experimental_ppr = true;
 
 // 학습용 Mock 테이터 
 const MOCK_PRODUCT_NAMES: Record<string, string> = {
@@ -20,7 +20,7 @@ const MOCK_PRODUCT_NAMES: Record<string, string> = {
 type Props = { params: Promise<{id: string}>};
 
 // 메타 데이터 처리
-export async function generateMetaData({params}:Props): Promise<Metadata> {
+export async function generateMetadata({params}:Props): Promise<Metadata> {
     const { id } = await params;
     const name = MOCK_PRODUCT_NAMES[id];
     if (!name) return {title: '상품을 찾을 수 없습니다.'};
